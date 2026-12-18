@@ -1,0 +1,60 @@
+SQL> CREATE TABLE Student (roll_no int, name char(30), ph_no number(10));
+CREATE TABLE Student (roll_no int, name char(30), ph_no number(10))
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> CREATE TABLE STUDENT (roll_no int, name char(30), ph_no number(10));
+CREATE TABLE STUDENT (roll_no int, name char(30), ph_no number(10))
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> CREATE TABLE StudentDetails (roll_no int, name char(30), ph_no number(10));
+
+Table created.
+
+SQL> ALTER TABLE StudentDetails ADD city varchar(30);
+
+Table altered.
+
+SQL> ALTER TABLE StudentDetails RENAME COLUMN ph_no TO contact_no;
+
+Table altered.
+
+SQL> ALTER TABLE StudentDetails MODIFY name varchar(50);
+
+Table altered.
+
+SQL> INSERT INTO StudentDetails VALUES (101, 'Aarav', 9876543210, 'Bhubaneswar');
+
+1 row created.
+
+SQL> INSERT INTO StudentDetails VALUES (102, 'Diya', 9123456780, 'Cuttack');
+
+1 row created.
+
+SQL> INSERT INTO StudentDetails VALUES (103, 'Rohan', 9988776655, 'Puri');
+
+1 row created.
+
+SQL> SELECT * FROM StudentDetails;
+
+   ROLL_NO NAME                                               CONTACT_NO        
+---------- -------------------------------------------------- ----------        
+CITY                                                                            
+------------------------------                                                  
+       101 Aarav                                              9876543210        
+Bhubaneswar                                                                     
+                                                                                
+       102 Diya                                               9123456780        
+Cuttack                                                                         
+                                                                                
+       103 Rohan                                              9988776655        
+Puri                                                                            
+                                                                                
+
+SQL> 
+SQL> spool off

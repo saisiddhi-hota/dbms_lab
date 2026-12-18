@@ -1,0 +1,233 @@
+SQL> Create table CUSTOMER(CUSTID char(10), CUSTNAME char(30), CUSTSTREET char(30), CUSTCITY char(30));
+
+Table created.
+
+SQL> Insert into CUSTOMER values('C1001', 'AKASH', 'KIIT ROAD', 'BBSR');
+
+1 row created.
+
+SQL>  Insert into CUSTOMER values('C1002', 'AJAD', 'STATION ROAD', 'BBSR');
+
+1 row created.
+
+SQL>  Insert into CUSTOMER values('C1003', 'AMBIKA', 'UNIVERSITY ROAD', 'DELHI');
+
+1 row created.
+
+SQL>  Insert into CUSTOMER values('C1004', 'AMBIKA', 'IIT ROAD', 'MUMBAI');
+
+1 row created.
+
+SQL>  Insert into CUSTOMER values('C1005', 'BIKASH', 'MALL ROAD', 'DELHI');
+
+1 row created.
+
+SQL>  Insert into CUSTOMER values('C1006', 'CHINMAYEE', 'SOUTH MUMBAI', 'MUMBAI');
+
+1 row created.
+
+SQL> SELECT * FROM CUSTOMER;
+
+CUSTID     CUSTNAME                       CUSTSTREET                            
+---------- ------------------------------ ------------------------------        
+CUSTCITY                                                                        
+------------------------------                                                  
+C1001      AKASH                          KIIT ROAD                             
+BBSR                                                                            
+                                                                                
+C1002      AJAD                           STATION ROAD                          
+BBSR                                                                            
+                                                                                
+C1003      AMBIKA                         UNIVERSITY ROAD                       
+DELHI                                                                           
+                                                                                
+
+CUSTID     CUSTNAME                       CUSTSTREET                            
+---------- ------------------------------ ------------------------------        
+CUSTCITY                                                                        
+------------------------------                                                  
+C1004      AMBIKA                         IIT ROAD                              
+MUMBAI                                                                          
+                                                                                
+C1005      BIKASH                         MALL ROAD                             
+DELHI                                                                           
+                                                                                
+C1006      CHINMAYEE                      SOUTH MUMBAI                          
+MUMBAI                                                                          
+                                                                                
+
+6 rows selected.
+
+SQL> Create table BRANCH(BRNAME char(30), BRCITY char(30));
+
+Table created.
+
+SQL>  Insert into BRANCH values('IITM', 'MUMBAI');
+
+1 row created.
+
+SQL>  Insert into BRANCH values('KIIT', 'BBSR');
+
+1 row created.
+
+SQL>  Insert into BRANCH values('IITD', 'DELHI');
+
+1 row created.
+
+SQL>  Insert into BRANCH values('IITB', 'BBSR');
+
+1 row created.
+
+SQL> SELECT * FROM BRANCH;
+
+BRNAME                         BRCITY                                           
+------------------------------ ------------------------------                   
+IITM                           MUMBAI                                           
+KIIT                           BBSR                                             
+IITD                           DELHI                                            
+IITB                           BBSR                                             
+
+SQL> Create table ACCOUNT(ACCNO char(10), BALANCE int, BRNAME char(30));
+
+Table created.
+
+SQL> Insert into ACCOUNT values('A1001',20000, 'KIIT');
+
+1 row created.
+
+SQL> Insert into ACCOUNT values('A1002',45000, 'KIIT');
+
+1 row created.
+
+SQL> Insert into ACCOUNT values('A1003',65000, 'IITB');
+
+1 row created.
+
+SQL> Insert into ACCOUNT values('A1004',70000, 'IITM');
+
+1 row created.
+
+SQL> Insert into ACCOUNT values('A1005',120500, 'IITD');
+
+1 row created.
+
+SQL> SELECT * FROM ACCOUNT;
+
+ACCNO         BALANCE BRNAME                                                    
+---------- ---------- ------------------------------                            
+A1001           20000 KIIT                                                      
+A1002           45000 KIIT                                                      
+A1003           65000 IITB                                                      
+A1004           70000 IITM                                                      
+A1005          120500 IITD                                                      
+
+SQL>  Create table LOAN(LOANNO char(10), AMOUNT int, BRNAME char(30));
+
+Table created.
+
+SQL> Insert into LOAN values('L1001', 25000, 'KIIT');
+
+1 row created.
+
+SQL> Insert into LOAN values('L1002', 20000, 'KIIT');
+
+1 row created.
+
+SQL> Insert into LOAN values('L1003', 45000, 'IITB');
+
+1 row created.
+
+SQL> Insert into LOAN values('L1004', 35000, 'IITM');
+
+1 row created.
+
+SQL> Insert into LOAN values('L1005', 40000, 'IITD');
+
+1 row created.
+
+SQL> SELECT * FROM LOAN;
+
+LOANNO         AMOUNT BRNAME                                                    
+---------- ---------- ------------------------------                            
+L1001           25000 KIIT                                                      
+L1002           20000 KIIT                                                      
+L1003           45000 IITB                                                      
+L1004           35000 IITM                                                      
+L1005           40000 IITD                                                      
+
+SQL>  Create table DEPOSITOR(CUSTNO char(10), ACCNO char(10));
+
+Table created.
+
+SQL> Insert into DEPOSITOR values('C1001', 'A1001');
+
+1 row created.
+
+SQL> Insert into DEPOSITOR values('C1001', 'A1002');
+
+1 row created.
+
+SQL> Insert into DEPOSITOR values('C1002', 'A1002');
+
+1 row created.
+
+SQL> Insert into DEPOSITOR values('C1002', 'A1003');
+
+1 row created.
+
+SQL> Insert into DEPOSITOR values('C1004', 'A1004');
+
+1 row created.
+
+SQL> Insert into DEPOSITOR values('C1005', 'A1005');
+
+1 row created.
+
+SQL> SELECT * FROM DEPOSITOR;
+
+CUSTNO     ACCNO                                                                
+---------- ----------                                                           
+C1001      A1001                                                                
+C1001      A1002                                                                
+C1002      A1002                                                                
+C1002      A1003                                                                
+C1004      A1004                                                                
+C1005      A1005                                                                
+
+6 rows selected.
+
+SQL> Create table BORROWER(CUSTNO char(10), LOANNO char(10));
+
+Table created.
+
+SQL> Insert into BORROWER values('C1001', 'L1003');
+
+1 row created.
+
+SQL>  Insert into BORROWER values('C1002', 'L1001');
+
+1 row created.
+
+SQL>  Insert into BORROWER values('C1002', 'L1002');
+
+1 row created.
+
+SQL>  Insert into BORROWER values('C1003', 'L1005');
+
+1 row created.
+
+SQL>  Insert into BORROWER values('C1006', 'L1004');
+
+1 row created.
+
+SQL>  SELECT * FROM BORROWER;
+
+CUSTNO     LOANNO                                                               
+---------- ----------                                                           
+C1001      L1003                                                                
+C1002      L1001                                                                
+C1002      L1002                                                                
+C1003      L1005                                                                
+C1006      L1004                                                                
+
+SQL> spool off

@@ -1,14 +1,12 @@
 # DBMS Lab
 
-Oracle SQL*Plus spooled lab scripts and outputs.
+Oracle SQL*Plus spooled lab scripts, queries, and execution outputs[cite: 18, 19].
 
-## Lab 1: `Lab_1.txt`
-* **Schema:** `Student` (`roll_no`, `name`, `contact_no` / renamed from `ph_no`, `city`)
-* **Operations:** `CREATE TABLE`, `ALTER TABLE` (`ADD`, `RENAME COLUMN`, `MODIFY`), `INSERT INTO`, `SELECT *`
-
-## Lab 2: `Lab_2.txt`
-* **Schema:** `CUSTOMER`, `BRANCH`, `ACCOUNT`, `LOAN`, `DEPOSITOR`, `BORROWER`
-* **Operations:** Table creation, sample data insertion, and `SELECT *` verification queries
+| Lab | File | Schema / Focus | Key SQL Operations |
+| :--- | :--- | :--- | :--- |
+| Lab 1 | `Lab_1.txt` | `Student` (`roll_no`, `name`, `contact_no`, `city`)[cite: 19] | `CREATE TABLE`, `ALTER TABLE` (`ADD`, `RENAME COLUMN`, `MODIFY`), `INSERT INTO`, `SELECT *`[cite: 19] |
+| Lab 2 | `Lab_2.txt` | Banking schema (`CUSTOMER`, `BRANCH`, `ACCOUNT`, `LOAN`, `DEPOSITOR`, `BORROWER`)[cite: 19] | Table creation, sample data insertion, `SELECT *` verification[cite: 19] |
 
 ## How to View / Replay
-Open the `.txt` spool logs directly, or run the SQL statements inside SQL*Plus (`@Lab_1.txt` / `@Lab_2.txt` after stripping `SQL>` prompts and output lines).
+* Read the `.txt` spool logs directly to inspect exact SQL*Plus prompts, row counts, and `spool off` output[cite: 19].
+* To replay statements in SQL*Plus, strip `SQL>` prompts and output lines before running `@Lab_1.txt` or `@Lab_2.txt`[cite: 19].
